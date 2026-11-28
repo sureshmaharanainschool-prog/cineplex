@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineStream | Movies & Web Series Hub</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-film"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-cine">CINE</span><span class="logo-neon">STREAM</span>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="header-search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search by title, cast, director, or keyword..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" aria-label="Clear search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button id="watchlistNavBtn" class="nav-watchlist-btn">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Watchlist</span>
+          <span id="watchlistCount" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Spotlight Section -->
+  <section class="hero-spotlight" id="heroSpotlight">
+    <div class="spotlight-backdrop" id="heroBackdrop"></div>
+    <div class="spotlight-overlay"></div>
+    <div class="spotlight-content">
+      <div class="spotlight-badge-row">
+        <span class="badge spotlight-type" id="heroType">FEATURED MOVIE</span>
+        <span class="badge spotlight-rating" id="heroRating"><i class="fa-solid fa-star"></i> 9.0</span>
+        <span class="badge spotlight-year" id="heroYear">2024</span>
+      </div>
+      <h1 class="spotlight-title" id="heroTitle">Dune: Part Two</h1>
+      <div class="spotlight-genres" id="heroGenres">
+        <span class="genre-pill">Sci-Fi</span>
+        <span class="genre-pill">Adventure</span>
+        <span class="genre-pill">Action</span>
+      </div>
+      <p class="spotlight-plot" id="heroPlot">
+        Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the universe.
+      </p>
+      <div class="spotlight-cast">
+        <span class="cast-label"><i class="fa-solid fa-users"></i> Starring:</span>
+        <span class="cast-names" id="heroCast">Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem</span>
+      </div>
+      <div class="spotlight-actions">
+        <button class="btn btn-primary" id="heroExploreBtn">
+          <i class="fa-solid fa-circle-info"></i> Full Details & Cast
+        </button>
+        <button class="btn btn-watchlist" id="heroWatchlistBtn">
+          <i class="fa-regular fa-bookmark"></i> Add to Watchlist
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <!-- Filter and Control Bar -->
+    <section class="control-panel">
+      <!-- Media Type Tabs -->
+      <div class="type-filter-group" role="tablist">
+        <button class="type-btn active" data-type="all">
+          <i class="fa-solid fa-shapes"></i> All Titles
+        </button>
+        <button class="type-btn" data-type="movie">
+          <i class="fa-solid fa-clapperboard"></i> Movies
+        </button>
+        <button class="type-btn" data-type="series">
+          <i class="fa-solid fa-tv"></i> Web Series
+        </button>
+        <button class="type-btn" data-type="watchlist">
+          <i class="fa-solid fa-heart"></i> My Watchlist
+        </button>
+      </div>
+
+      <!-- Sort & Stats Controls -->
+      <div class="sort-group">
+        <label for="sortSelect" class="sort-label"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort:</label>
+        <select id="sortSelect" class="sort-select">
+          <option value="rating-desc">Highest Rating</option>
+          <option value="year-desc">Latest Release</option>
+          <option value="title-asc">Title (A - Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Genre Pill Filter Carousel -->
+    <div class="genre-bar-wrapper">
+      <span class="genre-filter-title"><i class="fa-solid fa-tags"></i> Genres:</span>
+      <div class="genre-pills-list" id="genrePillsList">
+        <button class="genre-chip active" data-genre="all">All Genres</button>
+        <!-- Dynamic Genre Pills injected here -->
+      </div>
+    </div>
+
+    <!-- Active Filters Summary & Result Stats -->
+    <div class="results-meta-bar">
+      <div class="meta-count" id="resultsCount">
+        Showing <strong>0</strong> titles
+      </div>
+      <div id="activeFilterTags" class="active-filter-tags"></div>
+      <button id="resetFiltersBtn" class="btn-text-action" style="display: none;">
+        <i class="fa-solid fa-rotate-left"></i> Reset Filters
+      </button>
+    </div>
+
+    <!-- Media Cards Showcase Grid -->
+    <section class="showcase-grid" id="mediaGrid" aria-live="polite">
+      <!-- Cards dynamically generated via JavaScript -->
+    </section>
+
+    <!-- Empty State Message -->
+    <div id="noResultsState" class="empty-state" style="display: none;">
+      <i class="fa-solid fa-film-slash empty-icon"></i>
+      <h3>No Titles Found</h3>
+      <p>We couldn't find any movies or web series matching your current search or filter criteria.</p>
+      <button class="btn btn-outline" id="clearAllFiltersBtn">Clear All Filters</button>
+    </div>
+  </main>
+
+  <!-- Detailed Modal Drawer -->
+  <div class="modal-overlay" id="detailModal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close details">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Banner Header -->
+      <div class="modal-banner" id="modalBanner">
+        <div class="modal-banner-overlay"></div>
+        <div class="modal-header-info">
+          <div class="badge-row">
+            <span class="badge badge-type" id="modalType">MOVIE</span>
+            <span class="badge badge-rating" id="modalRating"><i class="fa-solid fa-star"></i> 8.9</span>
+            <span class="badge badge-year" id="modalYear">2023</span>
+            <span class="badge badge-runtime" id="modalRuntime">2h 49m</span>
+          </div>
+          <h2 class="modal-title" id="modalTitle">Title Here</h2>
+          <div class="modal-genres" id="modalGenres"></div>
+        </div>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- Left Column: Poster & Quick Facts -->
+          <div class="modal-col-media">
+            <div class="modal-poster-wrapper">
+              <img id="modalPoster" src="" alt="Poster" loading="lazy">
+              <button class="btn btn-primary modal-action-btn" id="modalWatchlistBtn">
+                <i class="fa-regular fa-bookmark"></i> <span>Add to Watchlist</span>
+              </button>
+            </div>
+            
+            <div class="info-card-box">
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-clapperboard"></i> Director / Creator</span>
+                <span class="info-value" id="modalDirector">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-globe"></i> Platform / Studio</span>
+                <span class="info-value" id="modalPlatform">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-shield-halved"></i> Age Rating</span>
+                <span class="info-value" id="modalMaturity">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label"><i class="fa-solid fa-trophy"></i> Awards & Recognition</span>
+                <span class="info-value" id="modalAwards">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Plot in detail, Cast gallery & Trailer simulation -->
+          <div class="modal-col-details">
+            <!-- Plot Section -->
+            <div class="detail-section">
+              <h3 class="section-title"><i class="fa-solid fa-align-left"></i> Plot Overview</h3>
+              <p class="modal-plot-text" id="modalFullPlot"></p>
+            </div>
+
+            <!-- Cast Section -->
+            <div class="detail-section">
+              <h3 class="section-title"><i class="fa-solid fa-users"></i> Cast & Characters</h3>
+              <div class="cast-grid" id="modalCastGrid">
+                <!-- Dynamically generated cast cards -->
+              </div>
+            </div>
+
+            <!-- Trailer Preview Section -->
+            <div class="detail-section">
+              <h3 class="section-title"><i class="fa-solid fa-play"></i> Official Trailer Preview</h3>
+              <div class="video-preview-box" id="trailerBox">
+                <div class="video-placeholder">
+                  <div class="video-backdrop-img" id="trailerBackdrop"></div>
+                  <div class="video-play-overlay">
+                    <button class="trailer-play-btn" id="trailerPlayTrigger" title="Play trailer clip">
+                      <i class="fa-solid fa-play"></i>
+                    </button>
+                    <span class="trailer-caption" id="trailerCaption">Watch Official HD Trailer</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-cine">CINE</span><span class="logo-neon">STREAM</span>
+      </div>
+      <p class="footer-tagline">Cinematic discovery engine curated with Jet Black, Cerulean Blue, and Neon Red aesthetics.</p>
+      <div class="palette-indicator">
+        <span class="swatch jet-black" title="Jet Black: #0A0A0A"></span>
+        <span class="swatch cerulean-blue" title="Cerulean Blue: #007BA7"></span>
+        <span class="swatch neon-red" title="Neon Red: #FF2D95"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
